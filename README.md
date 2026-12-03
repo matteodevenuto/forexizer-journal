@@ -1,6 +1,6 @@
 # Forexizer Journal
 
-One place for the work around your trades: plan the day, log every trade, review the week. Formerly Forexizer Command Center.
+One place for the work around your trades: plan the day, log every trade, review the week.
 
 > Live since November 26, 2026. This repository is a public product and engineering case study. The production source code is private.
 
@@ -29,7 +29,7 @@ Forexizer Journal keeps the whole trading workflow in one workspace, with every 
 - **Daily logs:** timestamped notes, including voice dictation, linked to the trades taken around them.
 - **Review:** custom, scheduled review routines that can be resumed later.
 - **Prop firm tracking:** firm presets with phase rules, profit target, daily loss, and drawdown on the dashboard, in reports, and in PDF exports.
-- **Backtesting:** bar-by-bar replay of forex, metals, and crypto back to 2020, kept separate from live accounts.
+- **Backtesting:** bar-by-bar replay of forex, metals, and crypto, kept separate from live accounts.
 - **Rex AI:** an assistant that answers from the trader's own trades and journal. It does not give signals.
 - **AI app connector:** an MCP server with OAuth, so Claude, ChatGPT, and other AI apps can read the journal and stats without write access.
 - **Journal, calendar, habits, reports, and coaching:** rich-text notes with folders, PDF reports, and a coach view of a student's trades.
@@ -41,7 +41,7 @@ I designed the product and wrote the full-stack implementation, mostly working w
 - Multi-account trading data model, analytics, and multi-currency reporting from daily exchange-rate snapshots
 - MT4 and MT5 sync workers: Dockerized MetaTrader terminals under Wine on Hetzner VPSs. They claim jobs from the app, log in with read-only investor passwords, and post deal history back. A Cloudflare Durable Object wakes them over WebSocket, and Better Stack heartbeats monitor them.
 - cTrader sync through its official API, and a parser for each import format
-- A candle store and a fork of KLineChart Pro with drawing tools, an object tree, and trade replay
+- A candle store and a fork of KLineChart Pro, with drawing tools, an object tree, trade replay, and other improvements
 - An AI assistant with model fallback, and an MCP server with an OAuth provider
 - Subscriptions with trials, plan changes, discount codes, and referrals
 - An admin console for users, billing, imports, sync, AI, and system health
