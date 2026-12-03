@@ -6,7 +6,7 @@ One place for the work around your trades: plan the day, log every trade, review
 
 <p align="center">
   <a href="https://forexizer.app">
-    <img src="https://forexizer.app/img/blog/six-days-in/dashboard.jpg" alt="Forexizer Journal dashboard" width="960">
+    <img src="https://forexizer.app/img/app/dashboard-dark.webp" alt="Forexizer Journal dashboard" width="960">
   </a>
 </p>
 
@@ -25,6 +25,7 @@ Forexizer Journal keeps the whole trading workflow in one workspace, with every 
 - **Dashboard:** built from templates and a widget library, with drag-and-drop layout and seven themes.
 - **Plan:** bias, watchlist, key levels, daily goals, and reminders before high-impact news.
 - **Log and trade detail:** R, P&L, mistakes, emotion, star grades, and the trade's chart next to its notes.
+- **Charts:** a candlestick chart with TradingView-style drawing tools, an object tree, box selection, templates, right-click menus, and trade replay that keeps its place across timeframes.
 - **Daily logs:** timestamped notes, including voice dictation, linked to the trades taken around them.
 - **Review:** custom, scheduled review routines that can be resumed later.
 - **Prop firm tracking:** firm presets with phase rules, profit target, daily loss, and drawdown on the dashboard, in reports, and in PDF exports.
@@ -38,8 +39,9 @@ Forexizer Journal keeps the whole trading workflow in one workspace, with every 
 I designed the product and wrote the full-stack implementation, mostly working with AI coding agents:
 
 - Multi-account trading data model, analytics, and multi-currency reporting from daily exchange-rate snapshots
-- Broker sync workers and a parser for each import format
-- Candle store and charting with drawing tools and trade replay
+- MT4 and MT5 sync workers: Dockerized MetaTrader terminals under Wine on Hetzner VPSs. They claim jobs from the app, log in with read-only investor passwords, and post deal history back. A Cloudflare Durable Object wakes them over WebSocket, and Better Stack heartbeats monitor them.
+- cTrader sync through its official API, and a parser for each import format
+- A candle store and a fork of KLineChart Pro with drawing tools, an object tree, and trade replay
 - An AI assistant with model fallback, and an MCP server with an OAuth provider
 - Subscriptions with trials, plan changes, discount codes, and referrals
 - An admin console for users, billing, imports, sync, AI, and system health
@@ -50,15 +52,16 @@ I designed the product and wrote the full-stack implementation, mostly working w
 | Area | Technology |
 | --- | --- |
 | Application | Next.js 15, React 19, TypeScript |
-| Hosting | Cloudflare Workers (OpenNext) |
+| Hosting | Cloudflare Workers (OpenNext), Durable Objects, R2 |
+| Sync workers | Hetzner VPS, Docker, Wine, Python, MetaTrader 4 and 5 |
 | Data | PlanetScale Postgres, Prisma |
 | Auth | Better Auth, MFA, OAuth provider for MCP |
-| AI | Vercel AI SDK, Gemini on Vertex AI, Model Context Protocol |
+| AI | Gemini on Vertex AI, Model Context Protocol |
 | Client data | TanStack Query |
-| UI | Tailwind CSS, Radix UI, Recharts, KLineChart |
+| UI and charts | Tailwind CSS, Radix UI, Recharts, KLineChart Pro (forked) |
 | Editor and reports | Tiptap, React PDF |
 | Billing and email | Paddle, Resend |
-| Quality | Vitest, Playwright, Sentry, GitHub Actions |
+| Quality | Vitest, Playwright, pytest, Sentry, Better Stack, GitHub Actions |
 
 Some numbers from the private repository: about 1,500 commits, 350+ merged pull requests, 200+ test files, and 65 schema migrations. Every change goes through a PR on a development branch, and CI checks each migration.
 
