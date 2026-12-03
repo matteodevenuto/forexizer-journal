@@ -67,7 +67,7 @@ Some numbers from the private repository: about 1,500 commits, 350+ merged pull 
 
 ## Links
 
-[Visit Forexizer](https://forexizer.app) · [Pricing](https://forexizer.app/pricing) · [Launch post](https://forexizer.app/blog/forexizer-is-live) · [What shipped in the first week](https://forexizer.app/blog/six-days-in)
+[Full case study](https://matteodevenuto.com/projects/forexizer-journal) · [Visit Forexizer](https://forexizer.app) · [Pricing](https://forexizer.app/pricing) · [What's new](https://forexizer.app/changelog)
 
 ## Repository scope
 
